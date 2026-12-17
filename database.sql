@@ -1,5 +1,3 @@
--- Jalankan di Query Tool database developer_tracker (buat database dahulu).
--- Tidak menghapus data yang sudah ada.
 BEGIN;
 CREATE TABLE IF NOT EXISTS proyek (
     id_proyek VARCHAR(20) PRIMARY KEY,
@@ -25,37 +23,6 @@ INSERT INTO proyek (id_proyek,nama_proyek,client,budget) VALUES
 ('P-005','AI Fraud Detection','Unicorn Fintech',150000000)
 ON CONFLICT (id_proyek) DO NOTHING;
 COMMIT;
--- Data developer awal sengaja kosong agar bisa menguji INSERT dari Form.
+
 SELECT * FROM proyek ORDER BY id_proyek;
 SELECT * FROM developer ORDER BY id_developer;
-
-CREATE OR REPLACE FUNCTION fn_performa()
-RETURNS TABLE
-(
-    id_developer INTEGER,
-    nama_dev VARCHAR,
-    id_proyek VARCHAR,
-    nama_proyek VARCHAR,
-    status_kontrak VARCHAR,
-    fitur_selesai INTEGER,
-    jumlah_bug INTEGER,
-    skor NUMERIC,
-    total_gaji NUMERIC
-)
-LANGUAGE SQL
-AS $$
-    SELECT
-        d.id_developer::INTEGER,
-        d.nama_dev::VARCHAR,
-        d.id_proyek::VARCHAR,
-        p.nama_proyek::VARCHAR,
-        d.status_kontrak::VARCHAR,
-        d.fitur_selesai::INTEGER,
-        d.jumlah_bug::INTEGER,
-        d.skor::NUMERIC,
-        d.total_gaji::NUMERIC
-    FROM developer d
-    JOIN proyek p
-        ON d.id_proyek = p.id_proyek
-    ORDER BY d.id_developer;
-$$;
